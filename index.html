@@ -432,7 +432,7 @@ let last=0,rest=0,asked=false;
 function frame(n){window.UP=true;const dt=Math.min(.04,last?(n-last)/1000:.016),t=n/1000;last=n;for(const s of[scroll,rise,scr.x,scr.y,scr.s,mx,my,tone])s.step(dt);if(still)tone.snap();hemi.intensity=1.4+.3*tone.x;
  cam.position.set(mx.x*.35*MOTION,-my.x*.2*MOTION,8/TAN);cam.lookAt(0,0,0);cam.updateMatrixWorld();pose(dt,t);const quiet=scroll.x===scroll.to;rest=quiet?rest+1:0;// the heavy building waits until the water is still, so it never disturbs the drop
  if(pages.size<=ORDER.length&&(glassy?G?.settled()&&!G.broken()&&(beat++%8==0):rest>10&&rest%14==0))warm();
- if(!asked&&(glassy?G?.settled():t>1)){asked=true;sfx.prepare()}if(G&&!G.frame(dt))G=null;
+ if(!asked&&(glassy?G?.settled():!G&&rest>60)){asked=true;sfx.prepare()}if(G&&!G.frame(dt))G=null;
  if(!glassy||beat<2||G?.broken())R.render(S,cam);requestAnimationFrame(frame)}
 let glassy=!(still||Q.has('skip')||Q.has('at')),G=null,beat=0;page(-1).slot=0;size();const first=ORDER.indexOf(Q.get('at'));document.body.dataset.in=glassy?'x':0;if(first>=0)go(first,1);if(!glassy){$('load').remove();document.body.classList.remove('locked')}Promise.all([document.fonts.load('600 17px PJS'),document.fonts.load('700 40px PJS'),document.fonts.load('500 20px PJS'),document.fonts.ready]).then(()=>{size();if(glassy){document.body.classList.add('locked');rise.snap(-1);
  // the two paths rise while the glass falls
